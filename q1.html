@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel Photo Gallery</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 30px;
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .tile {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .tile:hover {
+      transform: scale(1.05);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.85);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      color: white;
+      font-size: 42px;
+      cursor: pointer;
+    }
+
+    .big-tile {
+      width: min(80vw, 700px);
+      height: min(70vh, 500px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      color: white;
+      font-size: 40px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="gallery">
+    <div class="tile" style="background: linear-gradient(135deg, #667eea, #764ba2)">Mountain</div>
+    <div class="tile" style="background: linear-gradient(135deg, #f6d365, #fda085)">Beach</div>
+    <div class="tile" style="background: linear-gradient(135deg, #11998e, #38ef7d)">Forest</div>
+    <div class="tile" style="background: linear-gradient(135deg, #f7971e, #ffd200)">Desert</div>
+    <div class="tile" style="background: linear-gradient(135deg, #396afc, #2948ff)">City</div>
+    <div class="tile" style="background: linear-gradient(135deg, #00c6ff, #0072ff)">Lake</div>
+  </div>
+
+  <div id="lightbox" class="lightbox hidden">
+    <span id="close" class="close">&times;</span>
+    <div id="bigTile" class="big-tile"></div>
+  </div>
+
+  <script>
+    const tiles = document.querySelectorAll(".tile");
+    const lightbox = document.getElementById("lightbox");
+    const bigTile = document.getElementById("bigTile");
+    const closeButton = document.getElementById("close");
+
+    function closeLightbox() {
+      lightbox.classList.add("hidden");
+    }
+
+    for (const tile of tiles) {
+      tile.addEventListener("click", () => {
+        bigTile.textContent = tile.textContent;
+        bigTile.style.background = tile.style.background;
+        lightbox.classList.remove("hidden");
+      });
+    }
+
+    closeButton.addEventListener("click", closeLightbox);
+
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Blog</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --text: #222;
+      --card: #fff;
+      --accent: #2867c7;
+    }
+
+    body.dark {
+      --bg: #181a1b;
+      --text: #f1f1f1;
+      --card: #25282a;
+      --accent: #79aaff;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 800px;
+      margin: 0 auto 24px;
+    }
+
+    h1 {
+      margin: 0;
+    }
+
+    button {
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--accent);
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .posts {
+      max-width: 800px;
+      margin: auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      padding: 20px;
+      border-radius: 8px;
+      background: var(--card);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+    }
+
+    .date {
+      color: var(--accent);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <h1>My Blog</h1>
+    <button id="themeButton" type="button">Dark mode</button>
+  </header>
+
+  <main class="posts">
+    <article class="card">
+      <h2>A Fresh Start</h2>
+      <p class="date">November 20, 2026</p>
+      <p>Every new day is a chance to learn something and make progress toward your goals.</p>
+    </article>
+
+    <article class="card">
+      <h2>Finding Inspiration</h2>
+      <p class="date">November 15, 2026</p>
+      <p>Inspiration can come from a conversation, a walk outside, or simply trying something new.</p>
+    </article>
+  </main>
+
+  <script>
+    const themeButton = document.getElementById("themeButton");
+
+    function updateButtonText() {
+      themeButton.textContent = document.body.classList.contains("dark")
+        ? "Light mode"
+        : "Dark mode";
+    }
+
+    if (localStorage.getItem("theme") === "dark") {
+      document.body.classList.add("dark");
+    }
+    updateButtonText();
+
+    themeButton.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+
+      const theme = document.body.classList.contains("dark") ? "dark" : "light";
+      localStorage.setItem("theme", theme);
+      updateButtonText();
+    });
+  </script>
+</body>
+</html>
